@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Traffic Signal Optimization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <nav class="topbar">
+      <div class="logo">🚦 Smart Traffic AI</div>
+      <ul>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#signals">Signals</a></li>
+        <li><a href="#insights">Insights</a></li>
+      </ul>
+    </nav>
+
+    <main class="dashboard" id="dashboard">
+      <section class="panel left-panel" id="signals">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Traffic control center</p>
+            <h2>Signal optimization dashboard</h2>
+          </div>
+          <span class="status-pill">Live AI</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Total vehicles</span>
+            <strong id="totalVehicle">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Wait time</span>
+            <strong id="waitingTime">0 s</strong>
+          </article>
+          <article class="stat-card">
+            <span>Green phase</span>
+            <strong id="greenTime">0 s</strong>
+          </article>
+          <article class="stat-card accent">
+            <span>AI efficiency</span>
+            <strong id="efficiencyValue">0%</strong>
+          </article>
+        </div>
+
+        <div class="mini-grid">
+          <article class="mini-card">
+            <span>Queue pressure</span>
+            <strong id="queuePressure">0.00</strong>
+          </article>
+          <article class="mini-card warning">
+            <span>Congestion</span>
+            <strong id="congestionLevel">Low</strong>
+          </article>
+          <article class="mini-card success">
+            <span>Strategy</span>
+            <strong id="signalStrategy">Adaptive</strong>
+          </article>
+        </div>
+
+        <div class="input-card">
+          <h3>Traffic density</h3>
+          <div class="input-grid">
+            <label>
+              <span>North lane</span>
+              <input type="number" id="north" value="22" min="0" max="200" />
+            </label>
+            <label>
+              <span>South lane</span>
+              <input type="number" id="south" value="18" min="0" max="200" />
+            </label>
+            <label>
+              <span>East lane</span>
+              <input type="number" id="east" value="30" min="0" max="200" />
+            </label>
+            <label>
+              <span>West lane</span>
+              <input type="number" id="west" value="12" min="0" max="200" />
+            </label>
+          </div>
+
+          <div class="action-group">
+            <button class="primary" id="optimizeButton">Optimize using AI</button>
+            <button class="secondary" id="emergencyButton">Emergency priority</button>
+          </div>
+        </div>
+
+        <div class="prediction-box">
+          <h3>AI recommendation</h3>
+          <p id="prediction">Waiting for AI optimization...</p>
+        </div>
+      </section>
+
+      <section class="panel right-panel">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Live simulation</p>
+            <h2>Smart intersection</h2>
+          </div>
+        </div>
+
+        <div class="intersection">
+          <div class="vertical-road"></div>
+          <div class="horizontal-road"></div>
+
+          <div class="intersection-core"></div>
+
+          <div class="signal-box">
+            <div class="light red active" id="red"></div>
+            <div class="light yellow" id="yellow"></div>
+            <div class="light green" id="green"></div>
+          </div>
+
+          <div class="car car1"></div>
+          <div class="car car2"></div>
+          <div class="car car3"></div>
+          <div class="car car4"></div>
+        </div>
+
+        <div class="timer-box">
+          <span>Green countdown</span>
+          <strong id="countdown">0</strong>
+        </div>
+      </section>
+    </main>
+
+    <section class="chart-container panel" id="analytics">
+      <div class="section-heading compact">
+        <div>
+          <p class="eyebrow">Performance</p>
+          <h2>Traffic analytics</h2>
+        </div>
+      </div>
+      <canvas id="trafficChart"></canvas>
+    </section>
+
+    <section class="insights panel" id="insights">
+      <div class="section-heading compact">
+        <div>
+          <p class="eyebrow">Live intelligence</p>
+          <h2>System insights</h2>
+        </div>
+      </div>
+      <div class="insight-grid">
+        <article>
+          <span>Recommended lane</span>
+          <strong id="insightLane">East</strong>
+        </article>
+        <article>
+          <span>Signal phase</span>
+          <strong id="insightPhase">East-West</strong>
+        </article>
+        <article>
+          <span>RL confidence</span>
+          <strong id="insightConfidence">0.92</strong>
+        </article>
+      </div>
+      <div class="summary-grid">
+        <article>
+          <span>Approach</span>
+          <strong id="summaryApproach">Adaptive green timing control</strong>
+        </article>
+        <article>
+          <span>Traffic pattern</span>
+          <strong id="summaryPattern">East-West peak demand</strong>
+        </article>
+        <article>
+          <span>Trend</span>
+          <strong id="summaryTrend">Congestion improving</strong>
+        </article>
+      </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
