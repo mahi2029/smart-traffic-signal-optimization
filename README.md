@@ -39,6 +39,8 @@ Then open:
 http://localhost:5000
 ```
 
+Live Demo-https://smart-traffic-signal-optimization-2.onrender.com
+
 ## Create a fresh GitHub repository
 ```bash
 git init
