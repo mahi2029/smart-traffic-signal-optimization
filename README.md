@@ -49,14 +49,7 @@ git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
 git push -u origin main
 ```
 
-## Deploy on Render
-1. Go to https://render.com
-2. Click New → Web Service
-3. Connect your GitHub repository
-4. Use the following values:
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `gunicorn app:app --bind 0.0.0.0:$PORT`
-5. Deploy the service
+Live Demo-
 
 ## Deployment note
 This project is designed as a deployment-ready Flask app and is suitable for demonstration, learning, and smart-city prototype usage.
